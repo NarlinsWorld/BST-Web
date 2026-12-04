@@ -114,6 +114,7 @@ input.ch-width1 {
   font-size: 1.2em;
 }
 
+
 #Div2 {
   /* Span both rows */
   grid-column: 2; 
@@ -126,13 +127,14 @@ input.ch-width1 {
   margin-top: 610px; 
   
   /* Keep your existing styles */
+  
   width: 100%;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  border: 3px solid blue;
+  /*border: 3px solid blue;*/
   padding: 10px;
   box-sizing: border-box;
-}
+} 
 
 #Div3 {
   grid-column: 1;

@@ -17,19 +17,6 @@ class BST {
         this.root = null;
     }
 
-    balance(root) {
-        let L = BST.inOrderIterative(this.root);
-        if (L.length > 0) {
-            let e = BST.middleElement(L);
-            L = BST.sliceUpToElement(L, e);
-            BST.insert(e);
-            this.balance(e);
-
-
-
-
-        }
-    }
 
     //recursive insertion
     static insert(node, val) {

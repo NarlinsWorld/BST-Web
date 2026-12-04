@@ -127,6 +127,13 @@ function keyPressed() {
   }
 }
 
+//save the file to download directory (drag it here if needed)
+function keyPressed() {
+  if (key === 's') {
+    saveCanvas('bst-figure','png');
+  }
+}
+
 
 
 

@@ -64,6 +64,11 @@ document.getElementById("balance").addEventListener("click", () => {
   view = 'balanced';
 });
 
+document.getElementById("original").addEventListener("click", ()=>{
+  //just show original data
+  view='original';
+})
+
 // ==========  ON OFF TOGGLE  =============================
 const btn = document.getElementById('btnVariable');
 
