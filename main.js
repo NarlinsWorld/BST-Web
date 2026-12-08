@@ -121,16 +121,33 @@ function drawShortenedLine(x1, y1, x2, y2, r) {
 // ---------- Interaction ----------
 function keyPressed() {
   if (key === 'i') {
-    const v = parseInt(prompt(`Enter a value (${RANGE_LO}–${RANGE_HI}):`), 10);
-    if (isNaN(v) || v < RANGE_LO || v > RANGE_HI) return;
-    root = BST.insert(root, v);
-  }
-}
+    const input = prompt(
+      `Enter one or more 2-digit values, comma-separated (${RANGE_LO}–${RANGE_HI}):`
+    );
+    if (input === null) return; // user cancelled
 
-//save the file to download directory (drag it here if needed)
-function keyPressed() {
-  if (key === 's') {
-    saveCanvas('bst-figure','png');
+    const values = input
+      .split(',')
+      .map(s => s.trim())
+      .filter(s => s.length > 0);
+
+    const valid = [];
+    for (const s of values) {
+      const v = parseInt(s, 10);
+      if (isNaN(v) || v < RANGE_LO || v > RANGE_HI) {
+        console.warn(`Skipping invalid value: "${s}"`);
+        continue;
+      }
+      valid.push(v);
+    }
+
+    for (const v of valid) {
+      root = BST.insert(root, v);
+    }
+
+    console.log(`Inserted ${valid.length} value(s):`, valid);
+  } else if (key === 's') {
+    saveCanvas('bst-figure', 'png');
   }
 }
 
